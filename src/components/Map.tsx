@@ -58,7 +58,7 @@ function createCirclePolygon(
   centerLng: number,
   centerLat: number,
   radiusM: number,
-  points = RADIUS_POLYGON_POINTS
+  points = RADIUS_POLYGON_POINTS,
 ): GeoJSON.Feature {
   const coords: [number, number][] = [];
   for (let i = 0; i < points; i++) {
@@ -81,7 +81,7 @@ function haversineDistance(
   lat1: number,
   lng1: number,
   lat2: number,
-  lng2: number
+  lng2: number,
 ): number {
   const toRad = (v: number) => (v * Math.PI) / 180;
   const R = 6371000; // Earth radius in meters
@@ -97,7 +97,7 @@ function haversineDistance(
    MAP COMPONENT
 ========================================== */
 
-const Map: React.FC<MapProps> = ({
+const MapView: React.FC<MapProps> = ({
   radiusMeters,
   selectedTree,
   navigateMode,
@@ -305,10 +305,10 @@ const Map: React.FC<MapProps> = ({
     // Find portal targets
     const interval = setInterval(() => {
       const right = document.querySelector(
-        ".mapboxgl-ctrl-bottom-right"
+        ".mapboxgl-ctrl-bottom-right",
       ) as HTMLElement | null;
       const left = document.querySelector(
-        ".mapboxgl-ctrl-bottom-left"
+        ".mapboxgl-ctrl-bottom-left",
       ) as HTMLElement | null;
       if (right || left) {
         setRightControlTarget(right);
@@ -357,7 +357,7 @@ const Map: React.FC<MapProps> = ({
       const poly = createCirclePolygon(
         userLocation.lng,
         userLocation.lat,
-        radiusMeters
+        radiusMeters,
       );
       const src = map.getSource("user-radius-poly") as
         | mapboxgl.GeoJSONSource
@@ -463,7 +463,7 @@ const Map: React.FC<MapProps> = ({
         userLocation.lat,
         userLocation.lng,
         tree.lat,
-        tree.lng
+        tree.lng,
       );
       if (distance <= PROXIMITY_THRESHOLD_METERS && distance < minDistance) {
         minDistance = distance;
@@ -474,7 +474,7 @@ const Map: React.FC<MapProps> = ({
     // Trigger notification if new tree is closest
     if (closestTree && closestTree.id !== notifiedTreeIdRef.current) {
       notifiedTreeIdRef.current = closestTree.id;
-      
+
       toast(
         <div className="flex flex-col gap-2">
           <p className="font-semibold">You're near a tree!</p>
@@ -491,7 +491,7 @@ const Map: React.FC<MapProps> = ({
         {
           duration: 5000,
           position: "top-center",
-        }
+        },
       );
     } else if (!closestTree) {
       // Reset if no tree is within threshold
@@ -544,7 +544,7 @@ const Map: React.FC<MapProps> = ({
 
           calculateRoute(
             [userLocation.lng, userLocation.lat],
-            [selectedTree.lng, selectedTree.lat]
+            [selectedTree.lng, selectedTree.lat],
           );
         }
         break;
@@ -573,7 +573,13 @@ const Map: React.FC<MapProps> = ({
   ----------------------------*/
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !route || !userLocation || !selectedTree || mapMode !== "navigate")
+    if (
+      !map ||
+      !route ||
+      !userLocation ||
+      !selectedTree ||
+      mapMode !== "navigate"
+    )
       return;
 
     drawRouteOnMap(map);
@@ -633,7 +639,7 @@ const Map: React.FC<MapProps> = ({
       setLightState(theme);
       setShowThemeSwitcher(false);
     },
-    [setLightState]
+    [setLightState],
   );
 
   /* ---------------------------
@@ -713,7 +719,7 @@ const Map: React.FC<MapProps> = ({
               </div>
             </div>
           </div>,
-          leftControlTarget
+          leftControlTarget,
         )}
 
       {/* Re-center button portal (bottom-right controls area) */}
@@ -727,10 +733,10 @@ const Map: React.FC<MapProps> = ({
           >
             <Navigation className="fill-gray-800 stroke-gray-800" />
           </button>,
-          rightControlTarget
+          rightControlTarget,
         )}
     </>
   );
 };
 
-export default Map;
+export default MapView;

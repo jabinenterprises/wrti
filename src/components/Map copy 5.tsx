@@ -44,7 +44,7 @@ const createGeoJSONCircle = (
   };
 };
 
-const Map: React.FC<MapProps> = ({
+const MapView: React.FC<MapProps> = ({
   radiusMeters,
   selectedTree,
   navigateMode,
@@ -188,4 +188,4 @@ const Map: React.FC<MapProps> = ({
   return <div ref={mapContainerRef} className="w-full h-full" />;
 };
 
-export default Map;
+export default MapView;

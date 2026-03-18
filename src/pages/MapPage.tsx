@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import Map from "@/components/Map";
+import MapView from "@/components/Map";
 import MobileBottomSheet from "@/components/MobileBottomSheet";
 import MapErrorBoundary from "@/components/MapErrorBoundary";
 import MapLoadingState from "@/components/MapLoadingState";
@@ -119,7 +119,7 @@ const MapPage: React.FC = () => {
 
         <div className="flex-1 flex overflow-hidden pt-[60px] pb-[72px]">
           <div className="flex-1 relative">
-            <Map
+            <MapView
               radiusMeters={radius}
               selectedTree={selectedTree}
               navigateMode={navigateMode}

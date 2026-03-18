@@ -18,14 +18,13 @@ import type { Ticket } from "@/services/mysqlService";
 export const TICKET_VALIDITY_DAYS = 1;
 
 /**
- * Entry types that are considered valid for map access
+ * Ticket types are represented by `ticket_type_id` in the backend.
+ * The frontend does not rely on `entry_type` strings anymore.
+ *
+ * If you want to restrict which ticket types grant map access, add an allowlist
+ * here (e.g. [1, 2]) and update `isValidTicketTypeId` accordingly.
  */
-export const VALID_ENTRY_TYPES = [
-  "Park Entry",
-  "Park Entry (Demo)",
-  "Event Ticket",
-  "Annual Pass",
-];
+export const VALID_TICKET_TYPE_IDS: number[] | null = null;
 
 // ============================================================================
 // Validation Functions
@@ -66,8 +65,10 @@ export function isTicketExpired(
  * @param entryType - Entry type from ticket
  * @returns True if entry type is valid
  */
-export function isValidEntryType(entryType: string): boolean {
-  return VALID_ENTRY_TYPES.includes(entryType);
+export function isValidTicketTypeId(ticketTypeId: number): boolean {
+  if (!Number.isFinite(ticketTypeId) || ticketTypeId <= 0) return false;
+  if (!VALID_TICKET_TYPE_IDS) return true;
+  return VALID_TICKET_TYPE_IDS.includes(ticketTypeId);
 }
 
 /**
@@ -76,7 +77,7 @@ export function isValidEntryType(entryType: string): boolean {
  * @returns True if status is "valid"
  */
 export function hasValidStatus(status: string): boolean {
-  return status === "valid";
+  return status === "active";
 }
 
 /**
@@ -89,7 +90,7 @@ export function hasValidStatus(status: string): boolean {
  */
 export interface TicketValidationOptions {
   checkExpiration?: boolean;
-  checkEntryType?: boolean;
+  checkTicketType?: boolean;
   checkStatus?: boolean;
   validityDays?: number;
 }
@@ -105,7 +106,7 @@ export function validateTicket(
 ): TicketValidationResult {
   const {
     checkExpiration = true,
-    checkEntryType = true,
+    checkTicketType = true,
     checkStatus = true,
     validityDays = TICKET_VALIDITY_DAYS,
   } = options;
@@ -114,7 +115,7 @@ export function validateTicket(
   if (checkStatus && !hasValidStatus(ticket.status)) {
     return {
       isValid: false,
-      reason: `Ticket status is "${ticket.status}" (must be "valid")`,
+      reason: `Ticket status is "${ticket.status}" (must be "active")`,
     };
   }
 
@@ -126,11 +127,11 @@ export function validateTicket(
     };
   }
 
-  // Check entry type
-  if (checkEntryType && !isValidEntryType(ticket.entry_type)) {
+  // Check ticket type id
+  if (checkTicketType && !isValidTicketTypeId(ticket.ticket_type_id)) {
     return {
       isValid: false,
-      reason: `Entry type "${ticket.entry_type}" is not valid for map access`,
+      reason: `Ticket type "${ticket.ticket_type_id}" is not valid for map access`,
     };
   }
 
@@ -184,7 +185,7 @@ export function getTicketDisplayStatus(ticket: Ticket): {
     };
   }
 
-  if (ticket.status !== "valid") {
+  if (ticket.status !== "active") {
     return {
       status: "invalid",
       label: "Invalid",
@@ -198,15 +199,6 @@ export function getTicketDisplayStatus(ticket: Ticket): {
       status: "expired",
       label: "Expired",
       color: "orange",
-    };
-  }
-
-  // Check entry type
-  if (!isValidEntryType(ticket.entry_type)) {
-    return {
-      status: "invalid",
-      label: "Invalid Type",
-      color: "red",
     };
   }
 

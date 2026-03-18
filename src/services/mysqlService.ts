@@ -22,19 +22,37 @@ export interface Ticket {
   id: number;
   ticket_number: string;
   anonymous_user_id: string;
-  visitor_name: string;
-  visitor_email?: string;
-  visitor_phone?: string;
-  entry_type: string;
-  price: number;
-  payment_source: "mpesa" | "bypass";
-  payment_reference?: string;
-  status: "valid" | "used" | "expired";
+  ticket_type_id: number;
+  visitor_type: "adult" | "child" | "senior" | "student";
+  visitor_name?: string | null;
+  visitor_email?: string | null;
+  visitor_phone?: string | null;
+  quantity: number;
+  price_paid: number;
+  currency: string;
+  payment_id?: number | null;
+  payment_source: "mpesa" | "card" | "bypass" | "manual";
+  payment_reference?: string | null;
+  status: "active" | "used" | "expired" | "revoked" | "pending";
   valid_from: string;
   valid_until: string;
-  // purchase_date: string;
   qr_code_data: string;
+  usage_count?: number;
+  max_usage?: number | null;
+  issued_by?: "system" | "bypass" | "admin" | "api";
+  notes?: string | null;
+  metadata?: unknown;
   created_at: string;
+  updated_at?: string;
+  ticketType?: {
+    id: number;
+    name: string;
+    base_price: number;
+    validity_days: number;
+    max_usage: number | null;
+    is_active: boolean;
+    sort_order?: number;
+  };
 }
 
 export interface TicketPayload {
@@ -42,9 +60,9 @@ export interface TicketPayload {
   visitor_name: string;
   visitor_email?: string;
   visitor_phone?: string;
-  entry_type: string;
-  price: number;
-  payment_source: "mpesa" | "bypass";
+  ticket_type_id: number;
+  visitor_type: "adult" | "child" | "senior" | "student";
+  payment_source: "mpesa" | "card" | "bypass" | "manual";
   payment_reference?: string;
 }
 

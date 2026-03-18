@@ -13,7 +13,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import { BottomSheet } from "@/components/BottomSheet";
 // import type { BottomSheetRef } from "@/components/BottomSheet";
 
-import Map from "@/components/Map";
+import MapView from "@/components/Map";
 
 mapboxgl.accessToken =
   process.env.REACT_APP_MAPBOX_TOKEN ||
@@ -161,7 +161,7 @@ const MapPage = () => {
           // }}
         >
           {/* <div className="w-full" id="map-container" ref={mapContainer}></div> */}
-          <Map onMapLoad={setMap} />
+          <MapView onMapLoad={setMap} />
         </div>
         {/* <BottomSheet onHeightChange={setSheetHeight} map={map} /> */}
       </div>

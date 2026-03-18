@@ -41,7 +41,9 @@ const TicketCard: React.FC<TicketCardProps> = ({ ticket, className = "" }) => {
             </div>
             <div>
               <h3 className="text-white font-bold text-lg">WRTI Park</h3>
-              <p className="text-green-100 text-sm">{ticket.entry_type}</p>
+              <p className="text-green-100 text-sm">
+                {ticket.ticketType?.name ?? `Ticket Type #${ticket.ticket_type_id}`}
+              </p>
             </div>
           </div>
           <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1">
@@ -68,7 +70,7 @@ const TicketCard: React.FC<TicketCardProps> = ({ ticket, className = "" }) => {
               <div>
                 <p className="text-xs text-gray-500">Name</p>
                 <p className="font-medium text-gray-800">
-                  {ticket.visitor_name}
+                  {ticket.visitor_name ?? "—"}
                 </p>
               </div>
             </div>
@@ -145,7 +147,7 @@ const TicketCard: React.FC<TicketCardProps> = ({ ticket, className = "" }) => {
         <div className="flex justify-between items-center text-sm">
           <span className="text-gray-600">Amount Paid</span>
           <span className="font-bold text-green-600">
-            KSH {ticket.price?.toFixed(2)}
+            {ticket.currency ?? "KES"} {Number(ticket.price_paid ?? 0).toFixed(2)}
           </span>
         </div>
         {ticket.payment_source === "bypass" && (

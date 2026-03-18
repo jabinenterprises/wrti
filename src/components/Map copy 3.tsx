@@ -89,7 +89,7 @@ type MapViewProps = {
   onNavigationComplete?: () => void;
 };
 
-const Map: React.FC<MapViewProps> = ({
+const MapView: React.FC<MapViewProps> = ({
   radiusMeters,
   onMapLoad,
   onNearbyChange,
@@ -627,4 +627,4 @@ const Map: React.FC<MapViewProps> = ({
   );
 };
 
-export default Map;
+export default MapView;

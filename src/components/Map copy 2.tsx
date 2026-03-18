@@ -106,7 +106,7 @@ function createGeoJSONCircle(
 /* ---------------------------
    Component
 ----------------------------*/
-const Map: React.FC<MapViewProps> = ({ onMapLoad, onNearbyChange }) => {
+const MapView: React.FC<MapViewProps> = ({ onMapLoad, onNearbyChange }) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
 
@@ -638,4 +638,4 @@ const Map: React.FC<MapViewProps> = ({ onMapLoad, onNearbyChange }) => {
   );
 };
 
-export default Map;
+export default MapView;

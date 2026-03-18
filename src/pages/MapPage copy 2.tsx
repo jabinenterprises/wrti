@@ -4,7 +4,7 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 // import { Tree } from "@/types/park";
 // import { usePark } from "@/contexts/ParkContext";
 // import { MapView } from "@/components/MapView";
-import Map from "@/components/Map";
+import MapView from "@/components/Map";
 // import { MobileBottomSheet } from "@/components/MobileBottomSheet";
 import MobileBottomSheet from "@/components/MobileBottomSheet";
 import { DesktopSidebar } from "@/components/DesktopSidebar";
@@ -68,7 +68,7 @@ const MapPage = () => {
       <div className="h-screen flex flex-col bg-background overflow-hidden">
         <div className="flex-1 flex overflow-hidden pt-[60px] pb-[72px]">
           <div className="flex-1 relative">
-            <Map
+            <MapView
               radiusMeters={radius}
               onNearbyChange={setNearbyTrees}
               navigationTarget={navigationTree}

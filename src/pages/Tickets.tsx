@@ -90,7 +90,8 @@ const Tickets: React.FC = () => {
     // Sort by purchase date (newest first)
     return Array.from(ticketMap.values()).sort(
       (a, b) =>
-        new Date(b.purchase_date).getTime() - new Date(a.purchase_date).getTime()
+        new Date(b.created_at ?? b.valid_from).getTime() -
+        new Date(a.created_at ?? a.valid_from).getTime()
     );
   };
 

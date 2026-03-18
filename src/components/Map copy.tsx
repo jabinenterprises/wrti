@@ -33,7 +33,7 @@ type MapViewProps = {
 
 // const STORAGE_VALUE = "light_theme";
 
-const Map: React.FC<MapViewProps> = ({ onMapLoad }) => {
+const MapView: React.FC<MapViewProps> = ({ onMapLoad }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const { userLocation } = useLoc();
@@ -450,4 +450,4 @@ const Map: React.FC<MapViewProps> = ({ onMapLoad }) => {
   );
 };
 
-export default Map;
+export default MapView;
